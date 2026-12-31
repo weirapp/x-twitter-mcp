@@ -96,8 +96,9 @@ Telegram, a webhook or an RSS feed. For posts within seconds, a live list watche
 ### TwitterAPI.io shut down. How do I move?
 
 It stopped on 19 December 2026: every call answers HTTP 410 `service_discontinued`. Add the URL above in
-place of its MCP server, or move your code with the
-[endpoint-by-endpoint guide](https://weirapp.io/blog/migrate-from-twitterapi-io).
+place of its MCP server. Code that called it can stay: 24 of its endpoints answer at Weir under the same paths, so
+you change one address. The [migration page](https://github.com/weirapp/twitterapi-io-migration) has a checker for
+your project and a skill for coding agents.
 
 ## Tools
 
