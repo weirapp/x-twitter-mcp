@@ -1,6 +1,6 @@
 {
   "name": "weir",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Search and read public X (Twitter) posts from Codex: search, threads, replies, profiles, followers and Articles. Read-only.",
   "author": { "name": "Weir", "url": "https://weirapp.io" },
   "homepage": "https://weirapp.io/integrations/codex",

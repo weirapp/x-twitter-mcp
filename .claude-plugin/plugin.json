@@ -1,7 +1,7 @@
 {
   "name": "weir",
   "displayName": "Weir",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Public X (Twitter) data for Claude Code: search, posts, threads, replies, profiles, followers, Lists, Spaces and monitors, through Weir's remote MCP server. Read-only. 2,000 free credits a month, no card.",
   "author": {
     "name": "Weir",

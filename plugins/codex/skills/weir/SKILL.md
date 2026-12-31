@@ -40,7 +40,8 @@ A new account has 2,000 free credits a month and needs no card.
 | What people say about a product, company or person | `search_x` with `phrase`, `onlyOriginal: true` and `minLikes` |
 | Recent posts only, or a period | `search_x` with `since` and `until` (ISO 8601) |
 | Mentions of an account | `search_x` with `mentions` |
-| What an account posts | `get_x_user_posts`; for older posts, `search_x` with `fromUsers` |
+| What an account posted since a day, or in a period | `search_x` with `fromUsers` and `since`: it costs less than reading the account's page |
+| An account's newest posts, no dates given | `get_x_user_posts` |
 | Who an account is, and where it is based | `get_x_user`, `get_x_user_about` |
 | Who follows an account, or whom it follows | `get_x_user_followers`, `get_x_user_following` |
 | Accounts in a field | `search_x_users` |
