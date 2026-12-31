@@ -1,0 +1,26 @@
+{
+  "name": "weir",
+  "version": "1.0.0",
+  "description": "Search and read public X (Twitter) posts from Codex: search, threads, replies, profiles, followers and Articles. Read-only.",
+  "author": { "name": "Weir", "url": "https://weirapp.io" },
+  "homepage": "https://weirapp.io/integrations/codex",
+  "license": "MIT",
+  "keywords": ["twitter", "x", "tweets", "mcp"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Weir: X (Twitter) data",
+    "shortDescription": "Search and read public posts on X (Twitter).",
+    "longDescription": "Lets Codex search X (Twitter) and read posts, threads, replies, profiles, followers and Articles, without an X account or developer app. It only reads. Sign in with a free Weir account: 2,000 credits a month, no card.",
+    "developerName": "Weir",
+    "category": "Productivity",
+    "capabilities": [],
+    "websiteURL": "https://weirapp.io",
+    "privacyPolicyURL": "https://weirapp.io/privacy",
+    "termsOfServiceURL": "https://weirapp.io/terms",
+    "defaultPrompt": ["Use Weir to find what people on X say about this library, with links"],
+    "composerIcon": "./assets/logo.svg",
+    "logo": "./assets/logo.svg",
+    "screenshots": []
+  }
+}

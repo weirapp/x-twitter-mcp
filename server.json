@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.weirapp/weir",
+  "title": "Weir: X (Twitter) data API",
+  "description": "Search X (Twitter); read posts, threads, replies, profiles and Lists; run monitors. No X account.",
+  "version": "1.0.3",
+  "websiteUrl": "https://weirapp.io",
+  "repository": {
+    "url": "https://github.com/weirapp/x-twitter-mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://weirapp.io/icon/512",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.weirapp.io/mcp"
+    }
+  ]
+}
