@@ -4,7 +4,7 @@ import { test } from 'node:test';
 
 import { ErrorKind, WeirError } from '../src/client.js';
 import { FREE_PLAN_MAX_RESULTS, FREE_PLAN_RUNS_PER_DAY, InputError, MAX_RESULTS_PER_RUN } from '../src/input.js';
-import { endNote, failureMessage, summaryRecord } from '../src/messages.js';
+import { endNote, endsAsDone, failureMessage, summaryRecord } from '../src/messages.js';
 
 const weirError = (kind, details) => new WeirError('raw text of the service', { kind, details });
 const file = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
@@ -73,4 +73,13 @@ test('the numbers in the README and the form are the ones in the code', () => {
     assert.match(form.description, new RegExp(`up to ${FREE_PLAN_MAX_RESULTS} results`));
     assert.equal(form.properties.maxItems.maximum, MAX_RESULTS_PER_RUN);
     assert.ok(form.properties.maxItems.prefill <= FREE_PLAN_MAX_RESULTS);
+});
+
+test('only a used-up free share ends a run as done; every other stop is a failure', () => {
+    assert.equal(endsAsDone(weirError(ErrorKind.DAILY_LIMIT)), true);
+    for (const kind of Object.values(ErrorKind).filter((one) => one !== ErrorKind.DAILY_LIMIT)) {
+        assert.equal(endsAsDone(weirError(kind)), false, kind);
+    }
+    assert.equal(endsAsDone(new InputError('no input')), false);
+    assert.equal(endsAsDone(new Error('boom')), false);
 });

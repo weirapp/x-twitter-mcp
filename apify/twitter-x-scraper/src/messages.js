@@ -29,6 +29,14 @@ export function failureMessage(error) {
     }
 }
 
+/**
+ * Whether a run that stops on this error still ends as done. When today's free runs are used up, nothing
+ * went wrong: the message says so, and when they come back.
+ */
+export function endsAsDone(error) {
+    return error instanceof WeirError && error.kind === ErrorKind.DAILY_LIMIT;
+}
+
 /** The SUMMARY record in the run's key-value store. */
 export function summaryRecord(summary, sink) {
     return {

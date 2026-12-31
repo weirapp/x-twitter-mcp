@@ -8,8 +8,8 @@ import { createHash } from 'node:crypto';
 import { Actor, log } from 'apify';
 
 import { WeirClient } from './client.js';
-import { FREE_PLAN_MAX_RESULTS, InputError, MAX_RESULTS_PER_RUN, normalizeInput } from './input.js';
-import { endNote, failureMessage, summaryRecord } from './messages.js';
+import { FREE_PLAN_MAX_RESULTS, InputError, MAX_RESULTS_PER_RUN, isExample, normalizeInput } from './input.js';
+import { endNote, endsAsDone, failureMessage, summaryRecord } from './messages.js';
 import { MAX_UNAVAILABLE_IN_A_ROW, runJobs } from './modes.js';
 import { createSink } from './sink.js';
 
@@ -54,7 +54,8 @@ try {
     for (const job of input.jobs) log.info(`${job.mode}: ${job.targets.length} to do.`);
     log.info(`Up to ${cap} result(s) in this run.`);
 
-    const client = new WeirClient({ apiKey, log, headers: runHeaders(freePlan) });
+    // The filled-in example is not counted as one of the day's free runs.
+    const client = new WeirClient({ apiKey, log, headers: runHeaders(freePlan && !isExample(input)) });
     let lastStatusAt = 0;
     const onProgress = (current) => {
         const now = Date.now();
@@ -77,10 +78,11 @@ try {
         await Actor.exit(message);
     }
 } catch (error) {
-    const partial = error?.summary ?? summary;
+    const done = endsAsDone(error);
+    const partial = error?.summary ?? summary ?? (done ? {} : null);
     if (partial) {
         try {
-            await Actor.setValue('SUMMARY', summaryRecord(partial, sink));
+            await Actor.setValue('SUMMARY', summaryRecord(done ? { ...partial, stopReason: 'daily_limit' } : partial, sink));
         } catch {
             // The failure message below matters more than the summary record.
         }
@@ -88,6 +90,11 @@ try {
     const saved = partial?.results ? ` ${partial.results} result(s) collected before this are saved in the dataset.` : '';
     const stopped = error?.stoppedRun ? ` Stopped after ${MAX_UNAVAILABLE_IN_A_ROW} inputs in a row failed.` : '';
     const message = `${failureMessage(error)}${stopped}${saved}`;
-    log.error(message);
-    await Actor.fail(message);
+    if (done) {
+        log.warning(message);
+        await Actor.exit(message);
+    } else {
+        log.error(message);
+        await Actor.fail(message);
+    }
 }

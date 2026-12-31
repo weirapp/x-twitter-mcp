@@ -292,3 +292,21 @@ export function normalizeInput(raw) {
         notes: [total.note, each.note].filter(Boolean),
     };
 }
+
+/** The search that is filled in for everyone who opens the scraper (prefill of .actor/input_schema.json). */
+export const EXAMPLE_SEARCH = 'from:NASA';
+
+/**
+ * Whether this is that example, unchanged or smaller. It always runs, also when the day's free share is
+ * used up: a first click has to give a result, and so does the daily test Apify makes with it.
+ */
+export function isExample({ jobs, maxItems }) {
+    const [job] = jobs;
+    return (
+        jobs.length === 1 &&
+        job.mode === 'search' &&
+        job.targets.length === 1 &&
+        job.targets[0] === EXAMPLE_SEARCH &&
+        maxItems <= FREE_PLAN_MAX_RESULTS
+    );
+}

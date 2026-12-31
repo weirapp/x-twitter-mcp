@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-import { DEFAULT_MAX_ITEMS, InputError, MAX_RESULTS_PER_RUN, normalizeInput, parsePostId, parseUsername, sortStartUrls } from '../src/input.js';
+import { DEFAULT_MAX_ITEMS, InputError, MAX_RESULTS_PER_RUN, isExample, normalizeInput, parsePostId, parseUsername, sortStartUrls } from '../src/input.js';
 
 const jobsOf = (raw) => normalizeInput(raw).jobs;
 const queriesOf = (raw) => jobsOf(raw).find((job) => job.mode === 'search')?.targets;
@@ -181,4 +182,22 @@ test('sort and mode are accepted in any case', () => {
     const input = normalizeInput({ searchTerms: ['a'], sort: 'Top', mode: 'SEARCH' });
     assert.equal(input.sort, 'top');
     assert.equal(input.jobs[0].mode, 'search');
+});
+
+test('the filled-in example is known as such, and nothing else is', () => {
+    const { properties } = JSON.parse(readFileSync(new URL('../.actor/input_schema.json', import.meta.url), 'utf8'));
+    // What the console sends when a person opens the scraper and presses Start, and what Apify tests every day.
+    const filledIn = {};
+    for (const [name, field] of Object.entries(properties)) {
+        const value = field.prefill ?? field.default;
+        if (value !== undefined) filledIn[name] = value;
+    }
+    assert.equal(isExample(normalizeInput(filledIn)), true);
+    assert.equal(isExample(normalizeInput({ searchTerms: ['from:NASA'], maxItems: 10 })), true);
+
+    assert.equal(isExample(normalizeInput({ searchTerms: ['from:NASA'], maxItems: 21 })), false);
+    assert.equal(isExample(normalizeInput({ searchTerms: ['from:NASA'] })), false);
+    assert.equal(isExample(normalizeInput({ searchTerms: ['from:NASA', 'from:esa'], maxItems: 20 })), false);
+    assert.equal(isExample(normalizeInput({ searchTerms: ['from:NASA'], minLikes: 5, maxItems: 20 })), false);
+    assert.equal(isExample(normalizeInput({ usernames: ['NASA'], maxItems: 20 })), false);
 });
