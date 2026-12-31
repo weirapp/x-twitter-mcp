@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.weirapp/weir",
   "title": "Weir: X (Twitter) data API",
-  "description": "Search X (Twitter); read posts, threads, replies, profiles and Lists; run monitors. No X account.",
-  "version": "1.0.4",
+  "description": "Search and read X (Twitter): posts, threads, profiles, Lists, monitors. Replaces TwitterAPI.io.",
+  "version": "1.0.5",
   "websiteUrl": "https://weirapp.io",
   "repository": {
     "url": "https://github.com/weirapp/x-twitter-mcp",
