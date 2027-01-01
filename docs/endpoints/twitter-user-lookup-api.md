@@ -1,6 +1,6 @@
 # X (Twitter) user lookup API: profiles by handle or id
 
-`GET /v1/x/users/{user}` returns one public X profile by username or numeric id: name, bio, follower, following and post counts, verified flag, creation date and pinned posts. `GET /v1/x/users` looks up as many as 100 numeric ids in one call, and `POST /v1/x/users/search` finds accounts by name, username or bio. One profile costs 3 credits (1 for the call and 2 for the profile), a full batch of 100 costs 201, and account search costs 1 credit per call plus 1 per account returned.
+`GET /v1/x/users/{user}` returns one public X profile by username or numeric id: name, bio, follower, following and post counts, verified flag, creation date and pinned posts. `GET /v1/x/users` looks up as many as 100 accounts in one call, by username or by numeric id, and `POST /v1/x/users/search` finds accounts by name, username or bio. One profile costs 3 credits (1 for the call and 2 for the profile), a full batch of 100 costs 201, and account search costs 1 credit per call plus 1 per account returned.
 
 ## Endpoints
 
@@ -9,7 +9,7 @@ Base URL `https://api.weirapp.io`. Send your API key as `Authorization: Bearer <
 | Endpoint | What it does | Returns | Price in credits | MCP tool |
 | --- | --- | --- | --- | --- |
 | `GET /v1/x/users/{user}` | Get a public X profile | An X profile, in X's own field names | 1 per call + 2 per X profile | `get_x_user` |
-| `GET /v1/x/users` | Get up to 100 public X profiles by id | The profiles found, in request order | 1 per call + 2 per X profile | `get_x_users` |
+| `GET /v1/x/users` | Get up to 100 public X profiles by id or username | The profiles found, in request order | 1 per call + 2 per X profile | `get_x_users` |
 | `POST /v1/x/users/search` | Search X accounts | Matching accounts | 1 per call + 1 per X account listed | `search_x_users` |
 
 Prices are per successful call. A failed or refused call costs nothing.
@@ -26,8 +26,8 @@ Prices are per successful call. A failed or refused call costs nothing.
 
 | Endpoint | Parameters |
 | --- | --- |
-| `GET /v1/x/users` | `ids` (query, required) |
-| `POST /v1/x/users/search` | `query` (body, required), `limit` (body), `cursor` (body) |
+| `GET /v1/x/users` | `ids` (query), `usernames` (query) |
+| `POST /v1/x/users/search` | `details` (body), `query` (body, required), `limit` (body), `cursor` (body) |
 
 Types and limits of each are in the reference: [`getXUsers`](https://docs.weirapp.io/reference/x/getXUsers), [`searchXUsers`](https://docs.weirapp.io/reference/x/searchXUsers).
 
@@ -97,7 +97,7 @@ Every field, with its type, is in the reference: [`getXUser`](https://docs.weira
 - A protected account's profile is public on X, so it is returned. Its posts are not.
 - `404` when the account does not exist, is suspended, or is withheld in the country Weir reads from. A `404` costs nothing.
 - Profiles are cached for up to 30 minutes, so the counters can trail x.com by that much.
-- The batch endpoint takes numeric ids only: 1 to 100 in one comma-separated `ids` value, with no spaces. Profiles come back in the order requested, and an id that cannot be returned is listed in `meta.notFound` and not billed.
+- The batch endpoint takes 1 to 100 usernames in `usernames`, or as many numeric ids in `ids`, comma-separated and with no spaces. Profiles come back in the order requested, and an account that cannot be returned is listed in `meta.notFound` and not billed.
 - Account search is ranked by X's people search and returns at most 20 accounts a call. Use it to turn a person or brand name into a username.
 - Where X says an account is based is on a separate endpoint: [About this account](twitter-account-location-api.md).
 - **Paging.** Send `meta.nextCursor` back as `cursor`, with every other parameter unchanged. `meta.nextCursor: null` is the only stop condition: a page can come back empty with more results behind it.

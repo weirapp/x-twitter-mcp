@@ -1,6 +1,6 @@
 # Errors
 
-> Part of the Weir docs for public X (Twitter) data. Copied from https://docs.weirapp.io/errors on 31 December 2026. That page is always the current version.
+> Part of the Weir docs for public X (Twitter) data. Copied from https://docs.weirapp.io/errors on 1 January 2027. That page is always the current version.
 
 Every failure has the same shape:
 
@@ -37,6 +37,7 @@ requests.
 | `402`  | `quota_exceeded`      | **Out of credits.**                          | **No.** See below.            |
 | `403`  | `insufficient_scope`  | Key lacks a [scope](https://docs.weirapp.io/authentication#scopes). | No. Issue a key with it.      |
 | `404`  | `not_found`           | No such resource, or not public.             | No.                           |
+| `405`  | `bad_request`         | Right path, wrong method. `Allow` names it.  | No. Use that method.          |
 | `409`  | `conflict`            | A limit would be exceeded, such as monitors. | No. Remove one first.         |
 | `410`  | `source_unavailable`  | A call that Weir no longer offers.           | No.                           |
 | `413`  | `bad_request`         | Body over the size limit.                    | No.                           |

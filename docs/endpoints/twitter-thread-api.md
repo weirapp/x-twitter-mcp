@@ -14,11 +14,12 @@ Prices are per successful call. A failed or refused call costs nothing.
 
 ## Parameters of `GET /v1/x/posts/{id}/thread`
 
-`id` goes in the path.
+`id` goes in the path and the others go in the query string.
 
 | Parameter | In | Type | Required | Meaning |
 | --- | --- | --- | --- | --- |
 | `id` | path | string | yes | Numeric post id: the digits after `/status/` in a post's URL. |
+| `details` | query | string | no | `true` adds everything else X says, at the same price: on each post a `details` object (the author's whole profile, sizes and files of its media, where links and names stand in the text, its edits), and on each account the whole profile. One of `true`, `false`. Default `false`. |
 
 ## Example: curl
 

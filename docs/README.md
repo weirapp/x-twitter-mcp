@@ -17,7 +17,7 @@ Weir is a REST API (`https://api.weirapp.io`) and a remote MCP server (`https://
 - [Tweet replies, quotes and reposters API](endpoints/tweet-replies-quotes-reposters-api.md): The replies under one X post, the posts that quote it, and the accounts that reposted it.
 - [X (Twitter) thread API](endpoints/twitter-thread-api.md): The author's whole thread around any post in it, in reading order.
 - [Get tweet by ID: X (Twitter) post lookup API](endpoints/tweet-lookup-api.md): One X post by id, up to 100 posts in one call, and the edit history of a post.
-- [X (Twitter) user lookup API: profiles by handle or id](endpoints/twitter-user-lookup-api.md): One X profile by handle or id, up to 100 profiles by id in one call, and account search.
+- [X (Twitter) user lookup API: profiles by handle or id](endpoints/twitter-user-lookup-api.md): One X profile by handle or id, up to 100 profiles by handle or id in one call, and account search.
 - [X (Twitter) Lists API](endpoints/twitter-lists-api.md): A public X List: its details, its members and its timeline.
 - [X (Twitter) Spaces API](endpoints/twitter-spaces-api.md): One X Space: its title, state, schedule, host, speakers and audience counts.
 - [X (Twitter) Articles API](endpoints/twitter-articles-api.md): The long-form X Article a post carries, as plain text, Markdown and blocks.
@@ -38,10 +38,12 @@ Weir is a REST API (`https://api.weirapp.io`) and a remote MCP server (`https://
 - [Connect with MCP](guides/mcp.md): The remote MCP server: how clients authorize, the tool list and troubleshooting.
 - [Monitors and webhooks](guides/monitors.md): Monitors, schedules, webhooks, and how to verify a delivery's signature.
 - [Response shapes](guides/response-shapes.md): What an X post looks like, and how fresh the data is.
+- [Live stream](guides/live-stream.md): New posts of up to 50 X accounts within seconds, over a WebSocket.
+- [Campaign trackers](guides/trackers.md): The views, likes and replies of a list of posts, read again on a schedule.
 
 ## About these pages
 
-They were generated on 31 December 2026 from the API contract (https://api.weirapp.io/openapi.json), which has 49 operations and 47 MCP tools in service, and from the docs site. When a page and the docs site disagree, https://docs.weirapp.io is the current version.
+They were generated on 1 January 2027 from the API contract (https://api.weirapp.io/openapi.json), which has 50 operations and 48 MCP tools in service, and from the docs site. When a page and the docs site disagree, https://docs.weirapp.io is the current version.
 
 Weir reads public data only and is read-only: it never posts, likes, follows or sends messages. It is independent and not affiliated with X Corp.
 

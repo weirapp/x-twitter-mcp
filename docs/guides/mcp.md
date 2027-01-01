@@ -1,6 +1,6 @@
 # Connect with MCP
 
-> Part of the Weir docs for public X (Twitter) data. Copied from https://docs.weirapp.io/mcp on 31 December 2026. That page is always the current version.
+> Part of the Weir docs for public X (Twitter) data. Copied from https://docs.weirapp.io/mcp on 1 January 2027. That page is always the current version.
 
 Weir runs a remote MCP server. Point any MCP client at this URL:
 
@@ -96,7 +96,7 @@ connection gets these:
 | `get_x_post_edits` | Get the edit history of an X post | 1 + 1 per X post |
 | `get_x_article_by_id` | Read an X Article by its own id | 1 + 1 per X post |
 | `get_x_article` | Read an X Article | 1 + 1 per X post |
-| `get_x_users` | Get up to 100 public X profiles by id | 1 + 2 per X profile |
+| `get_x_users` | Get up to 100 public X profiles by id or username | 1 + 2 per X profile |
 | `search_x_users` | Search X accounts | 1 + 1 per X user result |
 | `get_x_user` | Get a public X profile | 1 + 2 per X profile |
 | `get_x_user_about` | Get an X account's "About this account" details | 1 + 2 per X profile |
@@ -138,6 +138,7 @@ connection that was granted access to change monitors, or to webhooks, when it w
 | `create_monitor` | Create a monitor | Free |
 | `update_monitor` | Update a monitor | Free |
 | `delete_monitor` | Delete a monitor | Free |
+| `change_monitor_accounts` | Add or remove accounts of a live list | Free |
 | `run_monitor` | Queue a monitor run immediately | Free |
 | `enable_monitor_feed` | Turn on a monitor's RSS feed | Free |
 | `disable_monitor_feed` | Turn off a monitor's RSS feed | Free |

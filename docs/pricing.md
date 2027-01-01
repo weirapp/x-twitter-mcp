@@ -1,8 +1,8 @@
-# Weir pricing: X (Twitter) API cost per 1,000 results (December 2026)
+# Weir pricing: X (Twitter) API cost per 1,000 results (January 2027)
 
 Weir is prepaid and billed per result returned, not per request. An X post costs 1 credit, an account in a follower list 1 credit and an X profile 2 credits, plus 1 credit per successful call. Every account gets 2,000 free credits every month with no card, and prepaid packs start at $10 for 60,000 credits and never expire. That is about $0.105 to $0.175 per 1,000 X posts from search.
 
-Prices as of 31 December 2026, in US dollars before sales tax or VAT. The live price page is https://weirapp.io/pricing, and packs are sold at https://weirapp.io/buy.
+Prices as of 1 January 2027, in US dollars before sales tax or VAT. The live price page is https://weirapp.io/pricing, and packs are sold at https://weirapp.io/buy.
 
 ## Credit packs
 
@@ -23,7 +23,7 @@ Packs are bought once and never expire. There is no invoice at the end of the mo
 | Weir Plus | $9 | 40,000 | No |
 | Weir Pro | $29 | 150,000 | New posts of up to 50 X accounts, within seconds |
 
-A plan is not needed to use Weir. While one runs, its workspace is served first when X is busy, and so is a workspace that bought a pack in the last 30 days. A plan's credits last until the next renewal and do not roll over. Cancel in the dashboard, in one click: the month you paid for stays yours until it ends.
+A plan is not needed to use Weir. While one runs, its workspace is served first when X is busy, and so is a workspace that bought a pack: for 30 days with the $10 pack, 60 days with the $20 pack and six months with a bigger one. A plan's credits last until the next renewal and do not roll over. Cancel in the dashboard, in one click: the month you paid for stays yours until it ends.
 
 ## What each result costs
 
@@ -59,7 +59,7 @@ The account row reads posts together with replies, because X keeps only the newe
 
 ### 100 X profiles: 201 credits in one call, 300 one per call
 
-`GET /v1/x/users` takes up to 100 numeric ids in one call and costs 1 credit per call plus 2 credits per profile: 1 + 100 × 2 = 201 credits. Fetched one per call with `GET /v1/x/users/{user}`, which also takes a handle, each lookup is 1 + 2 = 3 credits, so 100 profiles cost 100 × 3 = 300 credits. An id that cannot be returned is not billed.
+`GET /v1/x/users` takes up to 100 usernames or numeric ids in one call and costs 1 credit per call plus 2 credits per profile: 1 + 100 × 2 = 201 credits. Fetched one per call with `GET /v1/x/users/{user}`, each lookup is 1 + 2 = 3 credits, so 100 profiles cost 100 × 3 = 300 credits. An account that cannot be returned is not billed.
 
 ## The price of every endpoint
 
@@ -102,7 +102,7 @@ Read from the `x-weir-billing` extension of the API contract, where each operati
 - Creating, listing and triggering monitors and webhooks. A monitor run is billed like the same call made by hand, for the new results it stores.
 - Looking at your own account: `GET /v1/usage`, `GET /v1/limits` and `GET /v1/whoami`.
 
-In the contract, 21 of the 47 metered operations are free. They are listed on the [monitors and webhooks](endpoints/monitors-webhooks-api.md) and [account](endpoints/account-usage-limits-api.md) pages.
+In the contract, 22 of the 48 metered operations are free. They are listed on the [monitors and webhooks](endpoints/monitors-webhooks-api.md) and [account](endpoints/account-usage-limits-api.md) pages.
 
 ## Rate limits and tiers
 

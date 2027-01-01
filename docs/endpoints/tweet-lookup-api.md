@@ -16,18 +16,19 @@ Prices are per successful call. A failed or refused call costs nothing.
 
 ## Parameters of `GET /v1/x/posts/{id}`
 
-`id` goes in the path.
+`id` goes in the path and the others go in the query string.
 
 | Parameter | In | Type | Required | Meaning |
 | --- | --- | --- | --- | --- |
 | `id` | path | string | yes | Numeric post id: the digits after `/status/` in a post's URL. |
+| `details` | query | string | no | `true` adds everything else X says, at the same price: on each post a `details` object (the author's whole profile, sizes and files of its media, where links and names stand in the text, its edits), and on each account the whole profile. One of `true`, `false`. Default `false`. |
 
 ### Parameters of the other endpoints
 
 | Endpoint | Parameters |
 | --- | --- |
-| `GET /v1/x/posts` | `ids` (query, required) |
-| `GET /v1/x/posts/{id}/edits` | `id` (path, required) |
+| `GET /v1/x/posts` | `ids` (query, required), `details` (query) |
+| `GET /v1/x/posts/{id}/edits` | `id` (path, required), `details` (query) |
 
 Types and limits of each are in the reference: [`getXPosts`](https://docs.weirapp.io/reference/x/getXPosts), [`getXPostEdits`](https://docs.weirapp.io/reference/x/getXPostEdits).
 
@@ -101,7 +102,7 @@ Every field, with its type, is in the reference: [`getXPost`](https://docs.weira
 - The edit history lists every version of an edited post, newest first, including the current one. An empty list means the post exists and was never edited. X allows edits only in the first hour after posting.
 - A post that carries an X Article has only a link as its `text`. Read `article` on the post, or use the [Articles endpoint](twitter-articles-api.md).
 - X truncates the text of a repost. Read the original's full text and counts in `retweetedPost`.
-- A single post and its counts can be up to 1 hour old. Weir keeps a short-lived copy of each answer, and a repeat inside that window returns the copy and is still billed.
+- A single post and its counts can be up to 50 minutes old. Weir keeps a short-lived copy of each answer, and a repeat inside that window returns the copy and is still billed.
 - **Out of credits is `402`**, with code `quota_exceeded`. It is not retryable. It clears when the month's free credits return on the 1st (UTC), or when someone adds credits at https://weirapp.io/buy.
 - **Rate limiting is `429`** and is retryable: wait for `Retry-After`, then send the same request. The free tier allows 30 requests a minute and any purchase raises that to 120. `GET /v1/x/posts/{id}` counts as 1 request, `GET /v1/x/posts` as 2 and `GET /v1/x/posts/{id}/edits` as 1.
 - **When X is busy or unreachable** the call returns `503`, costs nothing, and can be retried after `Retry-After`.

@@ -104,7 +104,7 @@ Ask the app: "What's my Weir usage?" It should call `get_usage`, which is free, 
 
 ## What the app can do, and what it costs
 
-Every connection gets 34 tools: search, posts, replies, threads, profiles, followers, Lists, Spaces and Articles on X, and your own usage and monitors. A connection that was granted monitor or webhook access when it was approved gets 13 more, to create and change monitors and webhooks. Each tool costs the same credits as its endpoint, and a failed or refused call costs nothing. The [endpoint pages](README.md#endpoints) list every tool with its price, and [Pricing](pricing.md) shows what 1,000 results cost.
+Every connection gets 34 tools: search, posts, replies, threads, profiles, followers, Lists, Spaces and Articles on X, and your own usage and monitors. A connection that was granted monitor or webhook access when it was approved gets 14 more, to create and change monitors and webhooks. Each tool costs the same credits as its endpoint, and a failed or refused call costs nothing. The [endpoint pages](README.md#endpoints) list every tool with its price, and [Pricing](pricing.md) shows what 1,000 results cost.
 
 Weir reads public data only and is read-only: it never posts, likes, follows or sends messages. It is independent and not affiliated with X Corp.
 

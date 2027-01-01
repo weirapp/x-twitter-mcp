@@ -21,6 +21,7 @@ Prices are per successful call. A failed or refused call costs nothing.
 | Parameter | In | Type | Required | Meaning |
 | --- | --- | --- | --- | --- |
 | `id` | path | string | yes | Numeric List id: the digits after `/i/lists/` in a List's URL. |
+| `details` | query | string | no | `true` adds everything else X says, at the same price: on each post a `details` object (the author's whole profile, sizes and files of its media, where links and names stand in the text, its edits), and on each account the whole profile. One of `true`, `false`. Default `false`. |
 | `limit` | query | integer | no | Most accounts to return. X may return fewer. 1 to 100. Default `20`. |
 | `cursor` | query | string | no | Opaque cursor from the previous page's `meta.nextCursor`. Pass it back unchanged, with the same path and query parameters; a cursor from another request is rejected with 400. |
 
@@ -29,7 +30,7 @@ Prices are per successful call. A failed or refused call costs nothing.
 | Endpoint | Parameters |
 | --- | --- |
 | `GET /v1/x/lists/{id}` | `id` (path, required) |
-| `GET /v1/x/lists/{id}/posts` | `id` (path, required), `cursor` (query) |
+| `GET /v1/x/lists/{id}/posts` | `id` (path, required), `cursor` (query), `details` (query) |
 
 Types and limits of each are in the reference: [`getXList`](https://docs.weirapp.io/reference/x/getXList), [`getXListPosts`](https://docs.weirapp.io/reference/x/getXListPosts).
 

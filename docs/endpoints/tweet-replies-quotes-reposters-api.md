@@ -21,6 +21,7 @@ Prices are per successful call. A failed or refused call costs nothing.
 | Parameter | In | Type | Required | Meaning |
 | --- | --- | --- | --- | --- |
 | `id` | path | string | yes | Numeric post id: the digits after `/status/` in a post's URL. |
+| `details` | query | string | no | `true` adds everything else X says, at the same price: on each post a `details` object (the author's whole profile, sizes and files of its media, where links and names stand in the text, its edits), and on each account the whole profile. One of `true`, `false`. Default `false`. |
 | `cursor` | query | string | no | Opaque cursor from the previous page's `meta.nextCursor`. Pass it back unchanged, with the same path and query parameters; a cursor from another request is rejected with 400. |
 | `sort` | query | string | no | `latest` is newest first; `relevance` and `likes` are X's own rankings, so `likes` is close to, but not strictly, highest `likeCount` first. One of `latest`, `relevance`, `likes`. Default `latest`. |
 | `limit` | query | integer | no | Most replies to return. X serves 30 to 40 a page; the rest of the page comes next, through `meta.nextCursor`. 100 returns X's whole page. 1 to 100. Default `20`. |
@@ -29,8 +30,8 @@ Prices are per successful call. A failed or refused call costs nothing.
 
 | Endpoint | Parameters |
 | --- | --- |
-| `GET /v1/x/posts/{id}/quotes` | `id` (path, required), `sort` (query), `limit` (query), `cursor` (query) |
-| `GET /v1/x/posts/{id}/retweeters` | `id` (path, required), `limit` (query), `cursor` (query) |
+| `GET /v1/x/posts/{id}/quotes` | `id` (path, required), `details` (query), `sort` (query), `limit` (query), `cursor` (query) |
+| `GET /v1/x/posts/{id}/retweeters` | `id` (path, required), `details` (query), `limit` (query), `cursor` (query) |
 
 Types and limits of each are in the reference: [`getXQuotes`](https://docs.weirapp.io/reference/x/getXQuotes), [`getXRetweeters`](https://docs.weirapp.io/reference/x/getXRetweeters).
 

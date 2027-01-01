@@ -22,6 +22,7 @@ Prices are per successful call. A failed or refused call costs nothing. The 2 cr
 | Parameter | In | Type | Required | Meaning |
 | --- | --- | --- | --- | --- |
 | `user` | path | string | yes | A username, with or without the `@`, or a numeric account id. An all-digit value is read as an id. |
+| `details` | query | string | no | `true` adds everything else X says, at the same price: on each post a `details` object (the author's whole profile, sizes and files of its media, where links and names stand in the text, its edits), and on each account the whole profile. One of `true`, `false`. Default `false`. |
 | `limit` | query | integer | no | Most posts to return. X may return fewer. 1 to 20. Default `20`. |
 | `cursor` | query | string | no | Opaque cursor from the previous page's `meta.nextCursor`. Pass it back unchanged, with the same path and query parameters; a cursor from another request is rejected with 400. |
 
@@ -29,9 +30,9 @@ Prices are per successful call. A failed or refused call costs nothing. The 2 cr
 
 | Endpoint | Parameters |
 | --- | --- |
-| `GET /v1/x/users/{user}/replies` | `user` (path, required), `limit` (query), `cursor` (query) |
-| `GET /v1/x/users/{user}/media` | `user` (path, required), `limit` (query), `cursor` (query), `type` (query) |
-| `GET /v1/x/users/{user}/highlights` | `user` (path, required), `limit` (query), `cursor` (query) |
+| `GET /v1/x/users/{user}/replies` | `user` (path, required), `details` (query), `limit` (query), `cursor` (query) |
+| `GET /v1/x/users/{user}/media` | `user` (path, required), `details` (query), `limit` (query), `cursor` (query), `type` (query) |
+| `GET /v1/x/users/{user}/highlights` | `user` (path, required), `details` (query), `limit` (query), `cursor` (query) |
 
 Types and limits of each are in the reference: [`getXUserReplies`](https://docs.weirapp.io/reference/x/getXUserReplies), [`getXUserMedia`](https://docs.weirapp.io/reference/x/getXUserMedia), [`getXUserHighlights`](https://docs.weirapp.io/reference/x/getXUserHighlights).
 

@@ -18,12 +18,13 @@ These go in a JSON body.
 
 | Parameter | In | Type | Required | Meaning |
 | --- | --- | --- | --- | --- |
+| `details` | body | boolean | no | True adds everything else X says about each post, at the same price: a `details` object with the author's whole profile, sizes and files of its media, where links and names stand in the text, and its edits. Default `false`. |
 | `query` | body | string | no | Words that must all appear, in any order, up to 500 characters. X search operators pass through as typed, so filters without a field of their own work here: `filter:media`, `url:example.com`, `conversation_id:123`, `-filter:replies`. `since:` and `until:` dates count whole UTC days, `until:` including its own, the same as the `since` and `until` fields. A full-width colon or minus (`filter：videos`, `－word`) is read as the plain one. Up to 500 characters. |
 | `phrase` | body | string | no | An exact phrase that must appear. Up to 200 characters. |
 | `anyWords` | body | array of string | no | At least one of these words must appear. Up to 20 items. |
 | `excludeWords` | body | array of string | no | None of these words may appear. Up to 20 items. |
 | `hashtags` | body | array of string | no | Posts carrying any of these hashtags, with or without the `#` (a full-width `＃` works too). X also matches posts that only have the words, so those are left out: a page can come back with fewer posts than `limit`, and `meta.nextCursor` still leads on. Up to 10 items. |
-| `fromUsers` | body | array of string | no | Posted by any of these usernames. Up to 10 items. |
+| `fromUsers` | body | array of string | no | Posted by any of these usernames, up to 20. One search for twenty accounts costs what one for a single account does. Up to 20 items. |
 | `toUsers` | body | array of string | no | Replying to any of these usernames. Up to 10 items. |
 | `mentions` | body | array of string | no | Mentioning any of these usernames. Up to 10 items. |
 | `language` | body | string | no | Language X detected, as a BCP-47 tag such as `en`. Indonesian (`id`) and Hebrew (`he`) are searched by the codes X still uses, `in` and `iw`, which is also what posts carry in `lang`. A region is dropped: `pt-BR` searches Portuguese. Up to 12 characters. |
@@ -34,8 +35,8 @@ These go in a JSON body.
 | `onlyOriginal` | body | boolean | no | Exclude replies. |
 | `onlyReplies` | body | boolean | no | Only replies. |
 | `onlyText` | body | boolean | no | Exclude posts with links, media or a quoted post. X applies this loosely, so posts it lets through are left out: a page can hold fewer posts than `limit` while `meta.nextCursor` still leads on. |
-| `since` | body | string (date-time) | no | Posted at or after this instant: ISO 8601 with `Z` or an offset, such as `2026-10-22T00:00:00+09:00`. Exact to the millisecond. |
-| `until` | body | string (date-time) | no | Posted before this instant: ISO 8601 with `Z` or an offset. |
+| `since` | body | string (date-time) | no | Posted at or after this instant: ISO 8601 with `Z` or an offset, such as `2026-10-22T00:00:00+09:00`, exact to the millisecond. A day alone, `2026-10-22`, begins at 00:00 UTC. |
+| `until` | body | string (date-time) | no | Posted before this instant: ISO 8601 with `Z` or an offset. A day alone, `2026-10-22`, is included to its end, UTC, as `until:` on X does. |
 | `quotedPostId` | body | string | no | Only posts quoting this post. `GET /v1/x/posts/{id}/quotes` is the dedicated endpoint for this. |
 | `listId` | body | string | no | Only posts by members of this public List. |
 | `sinceId` | body | string | no | Only posts newer than this post id, exclusive. The way to resume a feed: pass the newest id already seen. |

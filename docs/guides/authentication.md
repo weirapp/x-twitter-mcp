@@ -1,6 +1,6 @@
 # Authentication
 
-> Part of the Weir docs for public X (Twitter) data. Copied from https://docs.weirapp.io/authentication on 31 December 2026. That page is always the current version.
+> Part of the Weir docs for public X (Twitter) data. Copied from https://docs.weirapp.io/authentication on 1 January 2027. That page is always the current version.
 
 Two ways in. The REST API takes an API key. The [MCP server](https://docs.weirapp.io/mcp) takes an API key too, or signs
 your client in with OAuth so you never handle a key.
@@ -44,6 +44,10 @@ on the approval screen. Clients that cannot open a browser use an API key on the
 
 `401` means the key or token is missing, malformed, revoked, or expired. `403` means it is valid
 but lacks a scope. Different problems, different fixes.
+
+A key's permissions are fixed when it is made, so the fix for a `403` is another key. The form starts with
+**Read only**, which cannot create anything. To create monitors, live lists, or webhooks from a program or an AI
+agent, [make a key with Full access](https://weirapp.io/dashboard/keys?new=full).
 
 ## Scopes
 

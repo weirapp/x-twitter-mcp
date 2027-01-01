@@ -1,6 +1,6 @@
 # Quickstart
 
-> Part of the Weir docs for public X (Twitter) data. Copied from https://docs.weirapp.io/quickstart on 31 December 2026. That page is always the current version.
+> Part of the Weir docs for public X (Twitter) data. Copied from https://docs.weirapp.io/quickstart on 1 January 2027. That page is always the current version.
 
 A working search in five minutes. No card.
 
@@ -8,7 +8,9 @@ Using an AI agent? You may not need a key at all: [connect it with MCP](https://
 
 ## 1. Get a key
 
-Create one under [API keys](https://weirapp.io/dashboard/keys). It is shown once.
+Create one under [API keys](https://weirapp.io/dashboard/keys). It is shown once. **Read only** is right for
+everything on this page. A program that creates monitors, live lists or webhooks needs
+[a key with Full access](https://weirapp.io/dashboard/keys?new=full).
 
 ```bash
 export WEIR_API_KEY="weir_live_..."
@@ -65,6 +67,22 @@ x-credits-remaining: 1989
 
 Ten X posts cost 11 credits: 1 for the call and 1 per post. Every
 [reference page](https://docs.weirapp.io/reference/x/searchX) states its price, and a failed call costs nothing.
+
+## Which call for which job
+
+One wide call is faster and cheaper than many narrow ones.
+
+| Job                                        | Call                                                                                               | Credits          |
+| ------------------------------------------ | -------------------------------------------------------------------------------------------------- | ---------------- |
+| Posts by words, hashtag, date or likes     | [`POST /v1/x/search`](https://docs.weirapp.io/reference/x/searchX)                                                        | 1 + 1 a post     |
+| New posts of up to 20 accounts             | The same, with [`fromUsers` and `sinceId`](https://docs.weirapp.io/examples/search-x-posts#new-posts-of-several-accounts) | 1 + 1 a post     |
+| Up to 100 profiles by username             | [`GET /v1/x/users?usernames=`](https://docs.weirapp.io/examples/x-profile#many-profiles-in-one-call)                      | 1 + 2 a profile  |
+| Up to 100 posts by id                      | [`GET /v1/x/posts?ids=`](https://docs.weirapp.io/reference/x/getXPosts)                                                   | 1 + 1 a post     |
+| One account's posts, newest first          | [`GET /v1/x/users/{user}/posts`](https://docs.weirapp.io/reference/x/getXUserPosts)                                       | 1 + 1 a post     |
+| Followers, about 70 a page                 | [`GET /v1/x/users/{user}/followers`](https://docs.weirapp.io/reference/x/getXUserFollowers)                               | 1 + 1 an account |
+| New posts of up to 50 accounts, in seconds | A [live list](https://docs.weirapp.io/monitors#live-lists), with Weir Pro                                                 | 1 a post         |
+
+What that comes to in dollars: [Billing](https://docs.weirapp.io/billing#at-a-glance).
 
 ## Next
 

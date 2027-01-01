@@ -1,8 +1,9 @@
 # Monitors and webhooks
 
-> Part of the Weir docs for public X (Twitter) data. Copied from https://docs.weirapp.io/monitors on 31 December 2026. That page is always the current version.
+> Part of the Weir docs for public X (Twitter) data. Copied from https://docs.weirapp.io/monitors on 1 January 2027. That page is always the current version.
 
-A monitor watches something on a schedule and reports only what is new.
+A monitor watches something on a schedule and reports only what is new. To follow the numbers of posts you already
+have, such as the posts of a campaign, use a [campaign tracker](https://docs.weirapp.io/trackers).
 
 ```bash
 curl --request POST \
@@ -82,7 +83,7 @@ likes.
 
 An `x_accounts` target is a list of X accounts whose new posts are sent within seconds instead of on a
 schedule. Live lists come with [Weir Pro](https://docs.weirapp.io/billing#weir-pro), which watches 50 accounts in all your lists
-together.
+together. To create one from a program, use [a key with Full access](https://weirapp.io/dashboard/keys?new=full).
 
 ```json
 {
@@ -98,6 +99,12 @@ together.
 | `includeReplies` | `true` sends the accounts' replies to other people too. They are left out by default |
 | `skipReposts`    | `true` leaves out the accounts' reposts of other people's posts                      |
 | `query`          | Only posts with these words, by the same rules as in an account watch                |
+
+To add or remove accounts without sending the whole list, use `POST /v1/monitors/{id}/accounts`:
+
+```json
+{ "add": ["JAXA_en"], "remove": ["esa"] }
+```
 
 Leave `schedule` out: a live list is always `live`, and there is nothing to run by hand. It starts with
 the next post of each account, and again after a pause, so no old posts arrive.
@@ -154,6 +161,15 @@ after that sends only what is new.
 `baselinePending` on the monitor is `true` until that first run has happened. `PATCH` a monitor
 with `"startFrom": "now"` to do it again, for example with a new target. In the dashboard it is a
 checkbox, on by default for new monitors.
+
+## Your own words with a monitor
+
+`metadata` keeps up to 10 short texts with a monitor, such as your customer's id, and returns them with it. Weir does
+nothing with them. A monitor made with `"status": "paused"` waits until you set it to `active`.
+
+```json
+{ "metadata": { "customer": "4711" }, "status": "paused" }
+```
 
 ## RSS feeds
 
@@ -227,19 +243,24 @@ outcome.
 
 How many webhooks you can keep depends on your tier, the same way as monitors.
 
+No public address? A [live stream](https://docs.weirapp.io/live-stream) brings the same events over a connection that your program opens.
+
 ## Alerts in Slack, Discord or Telegram
 
 Use the chat app's incoming-webhook URL as the webhook's `url`. Weir then sends each delivery there
 as a short message instead of the signed JSON event: the monitor's name, how many results are new,
 and up to five of them with their links.
 
-| App      | The URL to use                                                                                                       |
-| -------- | -------------------------------------------------------------------------------------------------------------------- |
-| Slack    | An incoming webhook: `https://hooks.slack.com/services/…`                                                            |
-| Discord  | A channel webhook, from the channel's Integrations settings: `https://discord.com/api/webhooks/…`                    |
-| Telegram | Your bot's `sendMessage` URL with the chat's id: `https://api.telegram.org/bot<token>/sendMessage?chat_id=<chat id>` |
+| App      | The URL to use                                                                                                                                              |
+| -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Slack    | An incoming webhook: `https://hooks.slack.com/services/…`                                                                                                   |
+| Discord  | A channel webhook, from the channel's Integrations settings: `https://discord.com/api/webhooks/…`                                                           |
+| Telegram | None: press **Connect Telegram** in the dashboard. Or your own bot's `sendMessage` URL: `https://api.telegram.org/bot<token>/sendMessage?chat_id=<chat id>` |
 
-For Telegram, create a bot with @BotFather, add it to the chat, and put the chat's id in the URL.
+For Telegram, press **Connect Telegram** on the dashboard's Webhooks page and **Start** in Weir's bot,
+@WeirAlertsBot, or add the bot to a group. The chat is then a webhook like any other. A channel takes a bot
+of your own: create it with @BotFather, make it an admin of the channel, and put the channel into the URL.
+
 `POST /v1/webhooks/{id}/test`, or **Send test** on the dashboard's Webhooks page, sends a test
 message, so you can check the channel before a monitor runs. Discord messages never ping anyone,
 whatever a post says.
@@ -274,6 +295,28 @@ weir-event-id: evt_…
 ```
 
 `results` holds the posts themselves, each exactly as the API returns it.
+
+## A receiver written for TwitterAPI.io
+
+A webhook with `"format": "twitterapi-io"` gets the message TwitterAPI.io sent, so its receiver needs no new code:
+
+```json
+{
+  "event_type": "tweet",
+  "rule_id": "…",
+  "rule_tag": "Space news",
+  "rule_value": "from:nasa OR from:esa",
+  "tweets": [],
+  "timestamp": 1800000000000
+}
+```
+
+`tweets` holds the same tweets as the [other old addresses](https://weirapp.io/migrate/twitterapi-io). `rule_tag` is
+the monitor's name.
+
+TwitterAPI.io put your API key into `X-API-Key`, and many receivers compare it. Weir never sends an API key. The
+header holds this webhook's `secret` instead: choose your own when you make the webhook (16 characters or more), or use
+the one Weir returns. Failed runs are not sent in this format.
 
 ## Verifying a delivery
 

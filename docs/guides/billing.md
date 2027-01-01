@@ -1,11 +1,26 @@
 # Billing and credits
 
-> Part of the Weir docs for public X (Twitter) data. Copied from https://docs.weirapp.io/billing on 31 December 2026. That page is always the current version.
+> Part of the Weir docs for public X (Twitter) data. Copied from https://docs.weirapp.io/billing on 1 January 2027. That page is always the current version.
 
 Weir is prepaid. You hold a balance of credits, every successful call spends some, and there is no
 invoice at the end of the month. When the balance runs out, calls stop: you can never be billed for
 more than you bought. You buy credits in packs when you need them, or take a monthly plan,
 [Weir Plus](#weir-plus) or [Weir Pro](#weir-pro). Neither needs the other.
+
+## At a glance
+
+| Job                                            | Credits | With the $10 pack                          | With the $1,000 pack |
+| ---------------------------------------------- | ------- | ------------------------------------------ | -------------------- |
+| 1,000 posts from a search, 20 a page           | 1,050   | $0.18                                      | $0.11                |
+| 1,000 posts by id, 100 a call                  | 1,010   | $0.17                                      | $0.10                |
+| 1,000 profiles by username, 100 a call         | 2,010   | $0.34                                      | $0.20                |
+| 1,000 followers of an account, about 70 a page | 1,015   | $0.17                                      | $0.10                |
+| New posts of 50 accounts, within seconds       | 1 each  | Weir Pro, $29 a month with 150,000 credits | The same             |
+
+- **Try it:** 2,000 credits a month are free, without a card.
+- **Buy:** [weirapp.io/buy](https://weirapp.io/buy), from $10, once. No subscription, and credits never expire.
+- **Speed:** 120 requests a minute after any purchase, 300 from $100 and 600 from $500. [All limits](#tiers).
+- **When X is busy,** workspaces that paid go first. [Who goes when](#who-is-served-first-when-x-is-busy).
 
 ## What a call costs
 
@@ -25,6 +40,25 @@ that returns 20 X posts costs 21 credits, and one that matches nothing costs 1. 
 publishes its price in an `x-weir-billing` extension, shown on its
 [reference page](https://docs.weirapp.io/reference/x/searchX).
 
+### From 1 February 2027: searches that find nothing
+
+From 1 February 2027, 00:00 UTC, a post search that finds nothing costs **3 credits instead of 1**. That is
+[`POST /v1/x/search`](https://docs.weirapp.io/reference/x/searchX), and the same search through the [X API v2](https://docs.weirapp.io/x-api-v2) and
+[TwitterAPI.io](https://weirapp.io/migrate/twitterapi-io) addresses, the SDKs and the MCP server.
+
+Nothing else changes:
+
+- A search that finds posts costs 1 credit plus 1 per post, as now.
+- The empty last page of a longer search stays at 1.
+- A [monitor](https://docs.weirapp.io/monitors) run that finds nothing new stays at 1.
+- Failed and refused calls stay free.
+
+Three ways to need fewer of them:
+
+- **One search for several accounts:** `from:nasa OR from:spacex` instead of two searches.
+- **A monitor instead of a loop.** It checks every hour or every 15 minutes and sends only what is new.
+- **A [live list](https://docs.weirapp.io/monitors#live-lists)** for accounts that matter by the second. It charges for posts, not for looking.
+
 ## What costs nothing
 
 - **Failed calls.** Anything `400` or above costs nothing, including `503`.
@@ -41,7 +75,7 @@ publishes its price in an `x-weir-billing` extension, shown on its
   receives it.
 - **Credit packs.** Bought in the dashboard under **Billing** by a workspace owner or admin.
   **Purchased credits never expire.** A pack also puts its workspace
-  [first in the line](#who-is-served-first-when-x-is-busy) for 30 days.
+  [first in the line](#who-is-served-first-when-x-is-busy), for 30 days to six months.
 - **Monthly plans.** 40,000 credits for each month of [Weir Plus](#weir-plus) paid, 150,000 with
   [Weir Pro](#weir-pro). They last until the next renewal, do not roll over, and are spent before all
   others.
@@ -162,7 +196,7 @@ than a fifth of its last pack is left, not counting the month's free credits, an
 balance reaches zero. The first says about how many days are left at your pace over the last 14
 days, and offers the pack that would last about a month at that pace.
 
-Two other refusals look similar and are not:
+Three other refusals look similar and are not:
 
 - **`429` while credits are held.** When several calls run at once on a nearly empty balance, each
   holds what it could cost at its `limit` (or the endpoint's default page) until it finishes. If
@@ -215,8 +249,9 @@ each of them at a daily number of searches, before X would lock it. Part of ever
 day is kept for paying workspaces, and that part grows when they are busy. Paying means:
 
 - **a monthly plan, [Weir Plus](#weir-plus) or [Weir Pro](#weir-pro),** while it runs;
-- **a pack bought in the last 30 days.** Its credits stay when the 30 days are over, and calls then
-  wait like everyone else's while X is busy;
+- **a pack, for a time after you buy it:** 30 days for the $10 pack, 60 days for the $20 pack, six months
+  for a pack of $50 or more. The credits stay when that time is over, and calls then wait like everyone
+  else's while X is busy. We email you a day before that;
 - **any purchase before 12:00 UTC on 26 December 2026.** Those workspaces stay first for good.
 
 Paying workspaces share their part fairly. One that has made more than 500 searches in 24 hours, or a
@@ -227,9 +262,14 @@ is room, mostly a few minutes. Monitors never wait for this, and no paying works
 one. A few wide searches need fewer calls than many narrow ones: one search can cover several accounts,
 as in `from:a OR from:b`.
 
+**The $1,000 pack goes before all of them.** For its six months in front, a workspace with it never waits for
+having searched much, up to half of everything our connections can do, and every other workspace leaves it
+what it is expected to need.
+
 The rest is shared by all other calls, spread evenly over the day:
 
-- **First, new accounts:** up to 15 searches in 24 hours during an account's first two days.
+- **First, new accounts.** During an account's first two days, three searches in 24 hours have capacity
+  of their own, so they rarely wait. The next twelve go before the other calls here.
 - **Then everyone's first five searches in 24 hours,** so that every account's day begins with an
   answer.
 - **Then up to ten searches in 24 hours.**
@@ -266,6 +306,10 @@ A monitor run costs the 1-credit minimum plus the per-result rate for each **new
 stores. Results it has already shown you are not charged again, so a run that finds nothing new
 costs 1 credit. There is no premium for scheduling. A [live list](https://docs.weirapp.io/monitors#live-lists) costs 1 credit for
 each post it sends and nothing else.
+
+On a free account the first five runs in 20 hours are served together with those of paying workspaces,
+which covers its daily run. Runs beyond that, such as many started by hand, wait like the account's
+calls while X is busy.
 
 If a workspace runs out of credits, its monitors pause instead of failing on every run, and the
 dashboard shows why. They resume by themselves as soon as credits arrive: a purchase, or next

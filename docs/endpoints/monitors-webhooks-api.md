@@ -13,6 +13,7 @@ Base URL `https://api.weirapp.io`. Send your API key as `Authorization: Bearer <
 | `GET /v1/monitors/{id}` | Get one monitor | The monitor | Free | `get_monitor` |
 | `PATCH /v1/monitors/{id}` | Update a monitor | The updated monitor | Free | `update_monitor` |
 | `DELETE /v1/monitors/{id}` | Delete a monitor | The monitor was deleted | Free | `delete_monitor` |
+| `POST /v1/monitors/{id}/accounts` | Add or remove accounts of a live list | The list with its accounts as they are now | Free | `change_monitor_accounts` |
 | `POST /v1/monitors/{id}/run` | Queue a monitor run immediately | The run was queued, or was already queued | Free | `run_monitor` |
 | `GET /v1/monitors/{id}/results` | List deduplicated results a monitor has found | Results, newest first | Free | `list_monitor_results` |
 | `GET /v1/monitors/{id}/runs` | List a monitor's execution history | Runs, newest first | Free | `list_monitor_runs` |
@@ -40,6 +41,8 @@ These go in a JSON body.
 | `schedule` | body | string | no | How often the monitor runs. `15min` is for paid tiers (2, 10 or 25 monitors at once by tier); `hourly` unlocks with any credit purchase; `daily` and `weekly` are on every tier; `manual` runs only when asked. An `x_accounts` list is always `live`, and nothing else is: leave the schedule out for one. One of `manual`, `15min`, `hourly`, `daily`, `weekly`, `live`. Default `daily`. |
 | `webhookId` | body | string or null | no | The webhook that receives what each run finds. |
 | `startFrom` | body | string | no | `now` makes the next run store what already exists without sending it to the webhook, so only later results are delivered. `recent` sends the first run's results too. The stored results are listed and charged either way. One of `recent`, `now`. Default `recent`. |
+| `status` | body | string | no | A monitor made `paused` does nothing until it is set to `active`. One of `active`, `paused`. Default `active`. |
+| `metadata` | body | object | no | Your own words, kept with the monitor and returned as they are: up to 10 entries of text. |
 
 ### What a monitor can watch
 
@@ -58,15 +61,16 @@ These go in a JSON body.
 | --- | --- |
 | `GET /v1/monitors` | `limit` (query) |
 | `GET /v1/monitors/{id}` | `id` (path, required) |
-| `PATCH /v1/monitors/{id}` | `id` (path, required), `name` (body), `target` (body), `schedule` (body), `webhookId` (body), `status` (body), `startFrom` (body) |
+| `PATCH /v1/monitors/{id}` | `id` (path, required), `name` (body), `target` (body), `schedule` (body), `webhookId` (body), `status` (body), `startFrom` (body), `metadata` (body) |
 | `DELETE /v1/monitors/{id}` | `id` (path, required) |
+| `POST /v1/monitors/{id}/accounts` | `id` (path, required), `add` (body), `remove` (body) |
 | `POST /v1/monitors/{id}/run` | `id` (path, required) |
 | `GET /v1/monitors/{id}/results` | `id` (path, required), `limit` (query) |
 | `GET /v1/monitors/{id}/runs` | `id` (path, required), `limit` (query) |
 | `GET /v1/monitors/{id}/runs/{runId}` | `id` (path, required), `runId` (path, required) |
-| `POST /v1/webhooks` | `name` (body, required), `url` (body, required), `events` (body) |
+| `POST /v1/webhooks` | `name` (body, required), `url` (body, required), `events` (body), `format` (body), `secret` (body) |
 | `GET /v1/webhooks` | `limit` (query) |
-| `PATCH /v1/webhooks/{id}` | `id` (path, required), `name` (body), `url` (body), `events` (body), `status` (body) |
+| `PATCH /v1/webhooks/{id}` | `id` (path, required), `name` (body), `url` (body), `events` (body), `format` (body), `status` (body) |
 | `DELETE /v1/webhooks/{id}` | `id` (path, required) |
 | `POST /v1/webhooks/{id}/test` | `id` (path, required) |
 | `GET /v1/webhook-deliveries` | `limit` (query), `webhookId` (query) |
@@ -74,7 +78,7 @@ These go in a JSON body.
 | `POST /v1/monitors/{id}/feed` | `id` (path, required) |
 | `DELETE /v1/monitors/{id}/feed` | `id` (path, required) |
 
-Types and limits of each are in the reference: [`listMonitors`](https://docs.weirapp.io/reference/monitors/listMonitors), [`getMonitor`](https://docs.weirapp.io/reference/monitors/getMonitor), [`updateMonitor`](https://docs.weirapp.io/reference/monitors/updateMonitor), [`deleteMonitor`](https://docs.weirapp.io/reference/monitors/deleteMonitor), [`runMonitor`](https://docs.weirapp.io/reference/monitors/runMonitor), [`listMonitorResults`](https://docs.weirapp.io/reference/monitors/listMonitorResults), [`listMonitorRuns`](https://docs.weirapp.io/reference/monitors/listMonitorRuns), [`getMonitorRun`](https://docs.weirapp.io/reference/monitors/getMonitorRun), [`createWebhook`](https://docs.weirapp.io/reference/webhooks/createWebhook), [`listWebhooks`](https://docs.weirapp.io/reference/webhooks/listWebhooks), [`updateWebhook`](https://docs.weirapp.io/reference/webhooks/updateWebhook), [`deleteWebhook`](https://docs.weirapp.io/reference/webhooks/deleteWebhook), [`testWebhook`](https://docs.weirapp.io/reference/webhooks/testWebhook), [`listWebhookDeliveries`](https://docs.weirapp.io/reference/webhooks/listWebhookDeliveries), [`getWebhookDelivery`](https://docs.weirapp.io/reference/webhooks/getWebhookDelivery), [`enableMonitorFeed`](https://docs.weirapp.io/reference/monitors/enableMonitorFeed), [`disableMonitorFeed`](https://docs.weirapp.io/reference/monitors/disableMonitorFeed).
+Types and limits of each are in the reference: [`listMonitors`](https://docs.weirapp.io/reference/monitors/listMonitors), [`getMonitor`](https://docs.weirapp.io/reference/monitors/getMonitor), [`updateMonitor`](https://docs.weirapp.io/reference/monitors/updateMonitor), [`deleteMonitor`](https://docs.weirapp.io/reference/monitors/deleteMonitor), [`changeMonitorAccounts`](https://docs.weirapp.io/reference/monitors/changeMonitorAccounts), [`runMonitor`](https://docs.weirapp.io/reference/monitors/runMonitor), [`listMonitorResults`](https://docs.weirapp.io/reference/monitors/listMonitorResults), [`listMonitorRuns`](https://docs.weirapp.io/reference/monitors/listMonitorRuns), [`getMonitorRun`](https://docs.weirapp.io/reference/monitors/getMonitorRun), [`createWebhook`](https://docs.weirapp.io/reference/webhooks/createWebhook), [`listWebhooks`](https://docs.weirapp.io/reference/webhooks/listWebhooks), [`updateWebhook`](https://docs.weirapp.io/reference/webhooks/updateWebhook), [`deleteWebhook`](https://docs.weirapp.io/reference/webhooks/deleteWebhook), [`testWebhook`](https://docs.weirapp.io/reference/webhooks/testWebhook), [`listWebhookDeliveries`](https://docs.weirapp.io/reference/webhooks/listWebhookDeliveries), [`getWebhookDelivery`](https://docs.weirapp.io/reference/webhooks/getWebhookDelivery), [`enableMonitorFeed`](https://docs.weirapp.io/reference/monitors/enableMonitorFeed), [`disableMonitorFeed`](https://docs.weirapp.io/reference/monitors/disableMonitorFeed).
 
 ## Example: curl
 
@@ -163,7 +167,7 @@ Every field, with its type, is in the reference: [`createMonitor`](https://docs.
 
 ## Use it from an AI app
 
-The same endpoints are tools on Weir's remote MCP server, `https://api.weirapp.io/mcp`. Each tool is named after the operation it calls and costs the same credits. Every connection gets `list_monitors`, `get_monitor`, `list_monitor_results`, `list_monitor_runs` and `get_monitor_run`. These appear only on a connection that was granted monitor or webhook access when it was approved: `create_monitor`, `update_monitor`, `delete_monitor`, `run_monitor`, `create_webhook`, `list_webhooks`, `update_webhook`, `delete_webhook`, `test_webhook`, `list_webhook_deliveries`, `get_webhook_delivery`, `enable_monitor_feed` and `disable_monitor_feed`. The app signs in with OAuth in your browser the first time, so there is no API key to paste.
+The same endpoints are tools on Weir's remote MCP server, `https://api.weirapp.io/mcp`. Each tool is named after the operation it calls and costs the same credits. Every connection gets `list_monitors`, `get_monitor`, `list_monitor_results`, `list_monitor_runs` and `get_monitor_run`. These appear only on a connection that was granted monitor or webhook access when it was approved: `create_monitor`, `update_monitor`, `delete_monitor`, `change_monitor_accounts`, `run_monitor`, `create_webhook`, `list_webhooks`, `update_webhook`, `delete_webhook`, `test_webhook`, `list_webhook_deliveries`, `get_webhook_delivery`, `enable_monitor_feed` and `disable_monitor_feed`. The app signs in with OAuth in your browser the first time, so there is no API key to paste.
 
 - **Claude:** [open Claude's Add custom connector dialog with Weir filled in](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Weir&connectorUrl=https%3A%2F%2Fapi.weirapp.io%2Fmcp), check it and confirm.
 - **Cursor:** [add Weir to Cursor](https://cursor.com/en/install-mcp?name=weir&config=eyJ1cmwiOiJodHRwczovL2FwaS53ZWlyYXBwLmlvL21jcCJ9).

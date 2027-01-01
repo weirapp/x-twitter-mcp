@@ -1,0 +1,26 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Weir: X (Twitter) API and MCP Server",
+  "description": "Read-only API and hosted MCP server for public X (Twitter) data: post search with X's operators, replies, threads, profiles, followers, Lists, Spaces, Articles, saved searches and live alerts. One API key, no X developer account. Endpoints, parameters, prices and examples in curl and Python.",
+  "folders": [
+    "docs",
+    "skills"
+  ],
+  "excludeFolders": [
+    "apify",
+    "assets",
+    "cli",
+    "plugins",
+    "configs",
+    "rules"
+  ],
+  "rules": [
+    "Base URL https://api.weirapp.io. Send the key as Authorization: Bearer and read it from the environment variable WEIR_API_KEY.",
+    "Search with POST /v1/x/search and a JSON body: words in query, usernames in fromUsers (up to 20), since and until, sort latest or top. X serves about 20 posts a page.",
+    "To go on, send meta.nextCursor back as cursor with every other parameter unchanged, until it is null. A page can be empty with more behind it.",
+    "For many accounts use GET /v1/x/users?usernames= with up to 100 usernames in one call, for many posts GET /v1/x/posts?ids= with up to 100 ids.",
+    "On HTTP 429 wait the seconds in the Retry-After header. HTTP 402 means the credits are used up: do not retry. Failed calls cost nothing.",
+    "Weir only reads public data. Posting, liking, following and messages need X's own API.",
+    "For an AI app connect the MCP server at https://api.weirapp.io/mcp: it signs in with OAuth and needs no key."
+  ]
+}

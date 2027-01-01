@@ -1,6 +1,6 @@
 # Pagination
 
-> Part of the Weir docs for public X (Twitter) data. Copied from https://docs.weirapp.io/pagination on 31 December 2026. That page is always the current version.
+> Part of the Weir docs for public X (Twitter) data. Copied from https://docs.weirapp.io/pagination on 1 January 2027. That page is always the current version.
 
 Cursors, not page numbers.
 
@@ -88,6 +88,9 @@ data), which holds every post you have made.
 
 While you page a tab, each page is filled up to `limit` from the next one X serves, so a short
 page before the end is rare. The pinned post comes first on the first page only.
+
+Of a thread of more than three posts, X shows the first and the last two on both tabs.
+`GET /v1/x/posts/{id}/thread` returns the whole thread, and a search with `fromUsers` finds every post.
 
 ## Do not build your own cursor
 
