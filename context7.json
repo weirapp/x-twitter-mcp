@@ -1,7 +1,7 @@
 {
   "$schema": "https://context7.com/schema/context7.json",
   "projectTitle": "Weir: X (Twitter) API and MCP Server",
-  "description": "Read-only API and hosted MCP server for public X (Twitter) data: post search with X's operators, replies, threads, profiles, followers, Lists, Spaces, Articles, saved searches and live alerts. One API key, no X developer account. Endpoints, parameters, prices and examples in curl and Python.",
+  "description": "Read-only API and hosted MCP server for public X (Twitter) data: post search, replies, threads, profiles, followers, Lists, Spaces, Articles, saved searches and live alerts. One API key, no X developer account. Every endpoint with its parameters, price and example code.",
   "folders": [
     "docs",
     "skills"
